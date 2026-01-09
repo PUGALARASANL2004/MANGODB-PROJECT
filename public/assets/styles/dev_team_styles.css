@@ -1,0 +1,370 @@
+.team_container {
+    margin: 20px;
+    height: 635px;
+    background-image: url("../Img/Team/Team_BG.png");
+    background-position: center;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 0 60px black;
+    overflow: hidden;
+}
+
+.team_container h3 {
+    font-family: 'Tektur';
+    font-size: 70px;
+    background: -webkit-linear-gradient(90deg, #FFE53B, #FF2525);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    letter-spacing: 10px;
+}
+
+.team {
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    margin: 30px;
+    background: #000;
+    border-radius: 12px;
+    position: relative;
+    width: 350px;
+    height: 200px;
+    transition: 800ms;
+}
+
+.card:hover {
+    height: 450px;
+}
+
+.lines {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    overflow: hidden;
+}
+
+.lines::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 120px;
+    background: linear-gradient(transparent, #45f3ff, #45f3ff, #45f3ff, transparent);
+    animation: bgLines 4s linear infinite;
+}
+
+.lines::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: #292929;
+}
+
+.img_Box {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+    background: #000;
+    border-radius: 50%;
+    transition: 800ms;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.img_Box img {
+    object-fit: cover;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+}
+
+.card:hover .img_Box {
+    width: 250px;
+    height: 250px;
+    border-radius: 12px;
+}
+
+.img_Box::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 120px;
+    background: linear-gradient(transparent, rgb(255, 0, 43), rgb(255, 0, 43), rgb(255, 0, 43), transparent);
+    animation: imgLines 6s linear infinite;
+}
+
+.img_Box::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: #292929;
+}
+
+.content {
+    font-family: 'Tektur';
+    color: antiquewhite;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.details {
+    margin: 20px;
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    transition: 800ms;
+    transform: translateY(145px);
+    opacity: 0;
+}
+
+.card:hover .details {
+    transform: translateY(0px);
+}
+
+.details h2 {
+    color: #FF1F5B;
+    font-size: 1.25em;
+    font-weight: 600;
+    text-shadow: 0 0 17px #FF1F5B;
+    line-height: 2em;
+}
+
+.card:hover .details {
+    opacity: 1;
+}
+
+.details h2 span {
+    color: #fff;
+    font-size: 0.75em;
+    font-weight: 500;
+}
+
+.mail {
+    color: #01D1FF;
+}
+
+.mail span {
+    color: white;
+    cursor: pointer;
+}
+
+.social_Btn {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social_Btn button {
+    padding: 5px 10px;
+    font-weight: bolder;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    transition: 800ms;
+    opacity: 0.75;
+}
+
+.social_Btn button:hover {
+    transform: scale(1.1);
+}
+
+.igBtn {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+@keyframes bgLines {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes imgLines {
+    0% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+/* For screens smaller than 768px (e.g., mobile devices) */
+@media (max-width: 768px) {
+    .team_container {
+        height: auto; /* Adjust height to fit content */
+        margin: 10px; /* Reduce margin for smaller screens */
+    }
+
+    .team_container h3 {
+        font-size: 40px; /* Reduce font size for smaller screens */
+        letter-spacing: 5px; /* Reduce letter spacing for smaller screens */
+    }
+
+    .team {
+        padding: 20px; /* Reduce padding for smaller screens */
+        flex-direction: column; /* Stack cards vertically on small screens */
+        align-items: center; /* Center cards vertically */
+    }
+
+    .card {
+        margin: 15px; /* Reduce margin for smaller screens */
+        width: 90%; /* Increase width for better use of space */
+        height: 150px; /* Reduce initial height for smaller screens */
+    }
+
+    .card:hover {
+        height: 400px; /* Adjust expanded height for smaller screens */
+    }
+
+    .img_Box {
+        width: 120px; /* Reduce image box size for smaller screens */
+        height: 120px; /* Reduce image box size for smaller screens */
+    }
+
+    .card:hover .img_Box {
+        width: 180px; /* Adjust expanded image box size for smaller screens */
+        height: 180px; /* Adjust expanded image box size for smaller screens */
+    }
+
+    .details {
+        transform: translateY(100px); /* Adjust initial position for smaller screens */
+    }
+
+    .details h2 {
+        font-size: 1em; /* Reduce font size for smaller screens */
+    }
+
+    .social_Btn {
+        gap: 10px; /* Reduce gap between buttons for smaller screens */
+    }
+
+    .social_Btn button {
+        padding: 4px 8px; /* Reduce button padding for smaller screens */
+    }
+}
+
+/* For screens between 768px and 1024px (e.g., tablets) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .team_container {
+        height: auto; /* Adjust height to fit content */
+        margin: 15px; /* Adjust margin for medium screens */
+    }
+
+    .team_container h3 {
+        font-size: 50px; /* Adjust font size for medium screens */
+        letter-spacing: 7px; /* Adjust letter spacing for medium screens */
+    }
+
+    .team {
+        padding: 30px; /* Adjust padding for medium screens */
+    }
+
+    .card {
+        margin: 20px; /* Adjust margin for medium screens */
+        width: 300px; /* Adjust card width for medium screens */
+        height: 180px; /* Adjust initial height for medium screens */
+    }
+
+    .card:hover {
+        height: 420px; /* Adjust expanded height for medium screens */
+    }
+
+    .img_Box {
+        width: 140px; /* Adjust image box size for medium screens */
+        height: 140px; /* Adjust image box size for medium screens */
+    }
+
+    .card:hover .img_Box {
+        width: 200px; /* Adjust expanded image box size for medium screens */
+        height: 200px; /* Adjust expanded image box size for medium screens */
+    }
+
+    .details {
+        transform: translateY(120px); /* Adjust initial position for medium screens */
+    }
+
+    .details h2 {
+        font-size: 1.1em; /* Adjust font size for medium screens */
+    }
+
+    .social_Btn {
+        gap: 15px; /* Adjust gap between buttons for medium screens */
+    }
+}
+
+/* For screens larger than 1024px (e.g., desktops) */
+@media (min-width: 1024px) {
+    .team_container {
+        height: 635px; /* Default height for larger screens */
+        margin: 20px; /* Default margin for larger screens */
+    }
+
+    .team_container h3 {
+        font-size: 70px; /* Default font size for larger screens */
+        letter-spacing: 10px; /* Default letter spacing for larger screens */
+    }
+
+    .team {
+        padding: 50px; /* Default padding for larger screens */
+    }
+
+    .card {
+        margin: 30px; /* Default margin for larger screens */
+        width: 350px; /* Default card width for larger screens */
+        height: 200px; /* Default initial height for larger screens */
+    }
+
+    .card:hover {
+        height: 450px; /* Default expanded height for larger screens */
+    }
+
+    .img_Box {
+        width: 160px; /* Default image box size for larger screens */
+        height: 160px; /* Default image box size for larger screens */
+    }
+
+    .card:hover .img_Box {
+        width: 250px; /* Default expanded image box size for larger screens */
+        height: 250px; /* Default expanded image box size for larger screens */
+    }
+
+    .details {
+        transform: translateY(145px); /* Default initial position for larger screens */
+    }
+
+    .details h2 {
+        font-size: 1.25em; /* Default font size for larger screens */
+    }
+
+    .social_Btn {
+        gap: 20px; /* Default gap between buttons for larger screens */
+    }
+
+    .social_Btn button {
+        padding: 5px 10px; /* Default button padding for larger screens */
+    }
+}
